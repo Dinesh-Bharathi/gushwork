@@ -265,6 +265,26 @@ section.bg-dark {
   background: #f1f5f9;
   cursor: crosshair;
 }
+.main-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+.main-carousel-arrow:hover {
+  opacity: 1;
+}
+.main-carousel-arrow.left-arrow {
+  left: 1rem;
+}
+.main-carousel-arrow.right-arrow {
+  right: 1rem;
+}
 .main-image-wrapper img {
   width: 100%;
   height: auto;

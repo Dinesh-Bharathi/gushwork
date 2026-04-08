@@ -27,6 +27,21 @@ function changeImage(element, src) {
   result.style.backgroundImage = `url('${src}')`;
 }
 
+function navigateCarousel(direction) {
+  const thumbs = Array.from(document.querySelectorAll('.thumb'));
+  const activeIndex = thumbs.findIndex(t => t.classList.contains('active'));
+  if (activeIndex === -1) return;
+  
+  let newIndex = activeIndex + direction;
+  if (newIndex < 0) newIndex = thumbs.length - 1;
+  if (newIndex >= thumbs.length) newIndex = 0;
+  
+  thumbs[newIndex].click();
+  
+  const thumbContainer = document.querySelector('.thumbnails');
+  thumbContainer.scrollLeft = thumbs[newIndex].offsetLeft - thumbContainer.offsetLeft - 20;
+}
+
 // --- Image Zoom Logic ---
 function initZoom(imgID, resultID, lensID, wrapperID) {
   const img = document.getElementById(imgID);
